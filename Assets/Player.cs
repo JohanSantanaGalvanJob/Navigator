@@ -33,14 +33,22 @@ public class Player : MonoBehaviour
         //    //indexChildren++;
         //    //if(indexChildren >= routeFather.childCount) {
         //    //    indexChildren = 0;
-                
+
         //    //}
         //    destination = routeFather.GetChild(indexChildren).position;
         //    GetComponent<NavMeshAgent>().SetDestination(destination);
         //}
 
-        if(Vector3.Distance(transform.position, destination) < 2.5f) {
-            destination = RandomDestination();
+        //if(Vector3.Distance(transform.position, destination) < 2.5f) {
+        //    destination = RandomDestination();
+        //    GetComponent<NavMeshAgent>().SetDestination(destination);
+        //}
+
+        if (Vector3.Distance(transform.position, destination) < 2.5f) {
+            Vector3 randomPoint = Random.insideUnitSphere * 50;
+            NavMeshHit hit;
+            NavMesh.SamplePosition(randomPoint, out hit, 50,1);
+            destination = hit.position;
             GetComponent<NavMeshAgent>().SetDestination(destination);
         }
 
